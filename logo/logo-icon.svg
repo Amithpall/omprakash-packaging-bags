@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><title>Om Prakash Transport Packaging Bags</title>
+<defs>
+  <clipPath id="ibag"><path d="M40 72 Q35 122 42 170 Q100 179 158 170 Q165 122 160 72 Z"/></clipPath>
+  <pattern id="iweave" width="6" height="6" patternUnits="userSpaceOnUse">
+    <rect x="0" y="1" width="4" height="1.5" fill="#000" opacity="0.09"/>
+    <rect x="4" y="2.5" width="1.5" height="3.5" fill="#000" opacity="0.09"/>
+  </pattern>
+</defs>
+<g>
+  <path d="M46 72 L53 55 L147 55 L154 72 Z" fill="#A8844A"/>
+  <ellipse cx="74" cy="65" rx="21" ry="9" fill="#E53935"/><ellipse cx="74" cy="65" rx="15" ry="5.5" fill="#B71C1C"/>
+  <ellipse cx="126" cy="65" rx="21" ry="9" fill="#43A047"/><ellipse cx="126" cy="65" rx="15" ry="5.5" fill="#2E7D32"/>
+  <ellipse cx="100" cy="60" rx="21" ry="9" fill="#1E88E5"/><ellipse cx="100" cy="60" rx="15" ry="5.5" fill="#1565C0"/>
+  <path d="M40 72 Q35 122 42 170 Q100 179 158 170 Q165 122 160 72 Z" fill="#C8A46E"/>
+  <g clip-path="url(#ibag)">
+    <rect x="30" y="60" width="140" height="125" fill="url(#iweave)"/>
+    <rect x="58" y="60" width="4" height="125" fill="#2B2B2B"/><rect x="62" y="60" width="4" height="125" fill="#F07F1E"/><rect x="66" y="60" width="4" height="125" fill="#2B2B2B"/>
+    <rect x="130" y="60" width="4" height="125" fill="#2B2B2B"/><rect x="134" y="60" width="4" height="125" fill="#F07F1E"/><rect x="138" y="60" width="4" height="125" fill="#2B2B2B"/>
+  </g>
+  <line x1="44" y1="81" x2="156" y2="81" stroke="#8F6D3C" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M46 161 Q100 170 154 161" fill="none" stroke="#8F6D3C" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M58 74 Q58 44 64 44 Q70 44 70 74" fill="none" stroke="#8F6D3C" stroke-width="5" stroke-linecap="round"/>
+  <path d="M130 74 Q130 44 136 44 Q142 44 142 74" fill="none" stroke="#8F6D3C" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>
