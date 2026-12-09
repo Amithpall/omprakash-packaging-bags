@@ -29,14 +29,34 @@ $('#year').textContent = new Date().getFullYear();
 /* Mobile nav */
 const toggle = $('.nav-toggle');
 const nav = $('#nav');
-toggle.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  document.body.classList.toggle('menu-open', open);
   toggle.setAttribute('aria-expanded', open);
+  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+$$('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+$('.scrim').addEventListener('click', () => setMenu(false));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); toggle.focus(); }
 });
-$$('#nav a').forEach(a => a.addEventListener('click', () => {
-  nav.classList.remove('open');
-  toggle.setAttribute('aria-expanded', 'false');
-}));
+window.matchMedia('(min-width: 761px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
+/* Show the floating call/WhatsApp buttons once the hero (which has its own buttons) is scrolled past */
+const fabs = $('.float-btns');
+new IntersectionObserver(([e]) => fabs.classList.toggle('show', !e.isIntersecting), { threshold: 0.15 }).observe($('.hero'));
+
+/* Highlight the menu link for the section on screen */
+const navLinks = $$('#nav a[href^="#"]:not(.btn)');
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    navLinks.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id));
+    navLinks.forEach(a => { if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'true'); });
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+['materials', 'uses', 'quote', 'how', 'contact'].forEach(id => spy.observe(document.getElementById(id)));
 
 /* Reveal on scroll */
 const io = new IntersectionObserver(entries => {
@@ -82,81 +102,33 @@ $$('[data-slider]').forEach((sl, n) => {
   setTimeout(restart, n * 1300); // stagger the three cards so they don't all change at once
 });
 
-/* ================= 1. Scroll story ================= */
+/* ================= 1. Hero: same order, three materials ================= */
 (() => {
-  const story = $('#story');
-  const header = $('.site-header');
-  const steps = $$('.story-step');
-  const dots = $$('.story-dots li');
-  const hint = $('#scrollHint');
-  const scMake = $('#scMake'), scPack = $('#scPack'), scShip = $('#scShip');
-  const roll = $('#mkRoll'), sheet = $('#mkSheet'), mkBag = $('#mkBag'), mkSpark = $('#mkSpark');
-  const items = $$('.pk-item'), seal = $('#pkSeal'), badge = $('#pkBadge');
-  const truck = $('#shTruck'), road = $('#shRoad'), pin = $('#shPin');
-  const shBags = $$('.sh-bag'), wheels = $$('.wheel');
-  let current = -1;
+  const imgs = $$('.hv-img');
+  const btns = $$('.hv-switch button');
+  const label = $('#hvLabel');
+  const dims = $('.hv-dims');
+  const names = ['Multicolour bag', 'White bag', 'Recycled cement bag'];
+  let i = 0, timer = null, auto = !reduceMotion, visible = true;
 
-  function render() {
-    // progress starts the moment the story reaches the sticky header line
-    const hh = header.offsetHeight;
-    const total = story.offsetHeight - (window.innerHeight - hh);
-    const p = clamp((hh - story.getBoundingClientRect().top) / total);
-
-    // which text step
-    const step = p < .03 ? 0 : p < .35 ? 1 : p < .66 ? 2 : 3;
-    if (step !== current) {
-      current = step;
-      steps.forEach(s => s.classList.toggle('active', +s.dataset.step === step));
-      dots.forEach(d => d.classList.toggle('active', +d.dataset.dot === step));
-      $('.story-text').classList.toggle('intro', step === 0);
-    }
-    hint.style.opacity = p > .9 ? 0 : 1;
-
-    // scene cross-fades
-    scMake.style.opacity = 1 - seg(p, .33, .36);
-    scPack.style.opacity = seg(p, .33, .36) * (1 - seg(p, .64, .67));
-    scShip.style.opacity = seg(p, .64, .67);
-
-    // manufacturing: roll turns, fabric runs under the machine, a bag appears
-    const m = seg(p, 0, .33);
-    roll.setAttribute('transform', `rotate(${m * 900} 130 400)`);
-    sheet.setAttribute('width', 40 + easeOut(clamp(m / .7)) * 430);
-    const b = easeOut(seg(m, .62, .9));
-    mkBag.style.opacity = b;
-    mkBag.style.transform = `translateY(${(1 - b) * 40}px)`;
-    mkSpark.setAttribute('opacity', seg(m, .85, 1));
-
-    // packaging: goods drop in one by one, top gets sealed, tick appears
-    const k = seg(p, .34, .64);
-    items.forEach((it, i) => {
-      const f = easeOut(seg(k, i * .14, i * .14 + .3));
-      it.style.transform = `translateY(${-(1 - f) * 340}px)`;
-      it.style.opacity = f > 0 ? 1 : 0;
-    });
-    seal.setAttribute('stroke-dashoffset', 164 * (1 - seg(k, .72, .88)));
-    badge.setAttribute('opacity', seg(k, .86, 1));
-
-    // shipping: truck arrives, bags load, truck drives off
-    const s = seg(p, .65, 1);
-    let x;
-    if (s < .3) x = -300 + easeOut(s / .3) * 400;
-    else if (s < .62) x = 100;
-    else x = 100 + Math.pow((s - .62) / .38, 2) * 760;
-    truck.setAttribute('transform', `translate(${x} 0)`);
-    shBags.forEach((bg, i) => {
-      const f = easeOut(seg(s, .32 + i * .08, .42 + i * .08));
-      bg.style.transform = `translateY(${-(1 - f) * 220}px)`;
-      bg.style.opacity = f > 0 ? 1 : 0;
-    });
-    wheels.forEach(w => w.setAttribute('transform', `rotate(${x * 1.6} ${w.dataset.cx} 410)`));
-    road.setAttribute('stroke-dashoffset', -x);
-    pin.setAttribute('opacity', seg(s, .8, .95));
+  function show(k) {
+    i = k;
+    imgs.forEach((im, n) => im.classList.toggle('on', n === k));
+    btns.forEach((b, n) => b.setAttribute('aria-pressed', n === k));
+    label.textContent = names[k];
   }
+  function schedule() {
+    clearTimeout(timer);
+    if (auto && visible) timer = setTimeout(() => { show((i + 1) % imgs.length); schedule(); }, 3200);
+  }
+  btns.forEach((b, n) => b.addEventListener('click', () => { auto = false; clearTimeout(timer); show(n); }));
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: .3 }).observe($('.hv-photo'));
 
-  // render straight from the scroll event so the scene never lags a frame behind
-  window.addEventListener('scroll', render, { passive: true });
-  window.addEventListener('resize', render);
-  render();
+  // draw the measuring lines once the first photo is in
+  const first = $('.hv-img.on img');
+  const draw = () => requestAnimationFrame(() => dims.classList.add('drawn'));
+  first.complete ? setTimeout(draw, 250) : first.addEventListener('load', () => setTimeout(draw, 250));
+  show(0);
 })();
 
 /* ================= 2. Uses video ================= */

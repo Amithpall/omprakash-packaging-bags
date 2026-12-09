@@ -9,11 +9,12 @@
 <link rel="icon" href="logo/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="alternate icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
-<meta name="theme-color" content="#2B2B2B">
+<meta name="theme-color" content="#1F1D1A">
+<link rel="preload" as="image" href="assets/img/slide-multi-2.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=11">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,12 +42,10 @@
       <rect x="0" y="1" width="4" height="1.5" fill="#000" opacity="0.09"/>
       <rect x="4" y="2.5" width="1.5" height="3.5" fill="#000" opacity="0.09"/>
     </pattern>
-    <pattern id="rollStripe" width="40" height="14" patternUnits="userSpaceOnUse">
-      <rect width="40" height="14" fill="#F5B82E"/>
-      <rect x="6" width="5" height="14" fill="#F07F1E"/>
-      <rect x="22" width="3" height="14" fill="#E53935"/>
-      <rect x="30" width="5" height="14" fill="#F07F1E"/>
-    </pattern>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <clipPath id="bagClip"><path d="M40 72 Q35 122 42 170 Q100 179 158 170 Q165 122 160 72 Z"/></clipPath>
     <symbol id="bagBack" viewBox="0 0 200 200">
       <path d="M46 72 L53 55 L147 55 L154 72 Z" fill="#A8844A"/>
@@ -75,157 +74,85 @@
     <nav id="nav" class="nav">
       <a href="#materials">Materials</a>
       <a href="#uses">Uses</a>
-      <a href="#quote">Get a quote</a>
+      <a href="#how">How it works</a>
       <a href="#contact">Contact</a>
-      <a href="#" class="btn btn-wa btn-sm" data-wa>WhatsApp us</a>
+      <a href="tel:+919121646292" class="nav-phone" data-tel><svg width="16" height="16" aria-hidden="true"><use href="#i-phone"/></svg>91216 46292</a>
+      <a href="#quote" class="btn btn-dark btn-sm">Get a quote</a>
     </nav>
   </div>
 </header>
+<div class="scrim" aria-hidden="true"></div>
 
 <main id="top">
 
-  <!-- 1. Scroll story: manufacturing → packaging → shipping -->
-  <section class="story" id="story" aria-label="How we make, pack and ship your bags">
-    <div class="story-sticky">
-      <div class="wrap story-grid">
-        <div class="story-text">
-          <div class="story-step active" data-step="0">
-            <p class="eyebrow">Manufacturer · Hyderabad</p>
-            <h1>Custom-size transport bags, made to fit your goods.</h1>
-            <p class="lead">Multicolour bags, white bags and recycled cement bags, cut and stitched to the exact size you need. Bulk supply, direct from our unit.</p>
-            <div class="cta-row">
-              <a href="#quote" class="btn btn-primary">Get a quote</a>
-              <a href="#" class="btn btn-wa" data-wa>WhatsApp us</a>
-            </div>
-          </div>
-          <div class="story-step" data-step="1">
-            <p class="eyebrow">Step 1 · Manufacturing</p>
-            <h2>Made in our own unit.</h2>
-            <p class="lead">We cut and stitch strong woven fabric to your length, width and height with strong seams.</p>
-          </div>
-          <div class="story-step" data-step="2">
-            <p class="eyebrow">Step 2 · Packaging</p>
-            <h2>Your goods, packed tight.</h2>
-            <p class="lead">Buckets, grain, garments, spare parts: anything goes in. The right size means less wasted space and no torn bags.</p>
-          </div>
-          <div class="story-step" data-step="3">
-            <p class="eyebrow">Step 3 · Shipping</p>
-            <h2>Loaded, and on the road.</h2>
-            <p class="lead">Bags stack neatly on trucks and pallets and survive long journeys. Bulk orders ready for pickup or delivery.</p>
-          </div>
-
-          <ol class="story-dots" aria-hidden="true">
-            <li data-dot="1"><span></span>Make</li>
-            <li data-dot="2"><span></span>Pack</li>
-            <li data-dot="3"><span></span>Ship</li>
-          </ol>
+  <!-- 1. Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Bag manufacturer &middot; Hyderabad</p>
+        <h1 id="heroTitle">Transport bags, cut to the size of your goods.</h1>
+        <p class="lead">Give us the length, width and height. We stitch multicolour, white or recycled cement bags to fit, and supply them in bulk straight from our unit.</p>
+        <div class="cta-row">
+          <a href="#quote" class="btn btn-dark">Get a quote <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="#" class="btn btn-wa" data-wa><svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a>
         </div>
+        <dl class="hero-facts">
+          <div><dt>Size</dt><dd>Any L &times; W &times; H</dd></div>
+          <div><dt>Material</dt><dd>3 to choose from</dd></div>
+          <div><dt>Order</dt><dd>Bulk supply</dd></div>
+        </dl>
+      </div>
 
-        <div class="story-scene">
-          <svg viewBox="0 0 800 560" role="img" aria-label="Animation: woven fabric is stitched into a bag, filled with goods, then loaded onto a truck">
-            <rect x="0" y="470" width="800" height="90" fill="#EFE3CF"/>
-
-            <!-- Scene: manufacturing -->
-            <g id="scMake">
-              <rect x="180" y="460" width="560" height="14" rx="2" fill="#8D6E4A"/>
-              <rect x="200" y="474" width="10" height="60" fill="#8D6E4A"/><rect x="710" y="474" width="10" height="60" fill="#8D6E4A"/>
-              <rect id="mkSheet" x="130" y="446" width="40" height="14" fill="url(#rollStripe)"/>
-              <g id="mkRoll">
-                <circle cx="130" cy="400" r="60" fill="#F5B82E"/>
-                <circle cx="130" cy="400" r="48" fill="none" stroke="#F07F1E" stroke-width="6"/>
-                <circle cx="130" cy="400" r="34" fill="none" stroke="#E53935" stroke-width="3"/>
-                <circle cx="130" cy="400" r="22" fill="none" stroke="#F07F1E" stroke-width="5"/>
-                <circle cx="130" cy="400" r="10" fill="#7A5A1E"/>
-                <rect x="126" y="345" width="8" height="18" rx="2" fill="#F07F1E"/>
-              </g>
-              <rect x="112" y="458" width="36" height="76" fill="#5C5C5C"/>
-              <!-- stitching machine -->
-              <g>
-                <rect x="496" y="300" width="28" height="160" rx="4" fill="#2B2B2B"/>
-                <rect x="410" y="300" width="114" height="30" rx="6" fill="#2B2B2B"/>
-                <rect x="410" y="314" width="114" height="5" fill="#F07F1E"/>
-                <rect x="412" y="330" width="34" height="26" rx="3" fill="#3D3D3D"/>
-                <line class="needle" x1="429" y1="356" x2="429" y2="440" stroke="#9E9E9E" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="510" cy="290" r="14" fill="#3D3D3D"/><circle cx="510" cy="290" r="5" fill="#F07F1E"/>
-              </g>
-              <g id="mkBag" class="fade-up">
-                <use href="#bagBack" x="575" y="300" width="170" height="170"/>
-                <use href="#bagFront" x="575" y="300" width="170" height="170"/>
-              </g>
-              <g id="mkSpark" opacity="0">
-                <circle cx="660" cy="300" r="4" fill="#F5B82E"/><circle cx="700" cy="318" r="3" fill="#F07F1E"/><circle cx="620" cy="322" r="3" fill="#43A047"/>
-              </g>
+      <figure class="hero-visual">
+        <div class="hv-photo">
+          <picture class="hv-img on"><source srcset="assets/img/slide-multi-2.webp" type="image/webp"><img src="assets/img/slide-multi-2.jpg" alt="A multicolour woven bag packed with plastic lids, standing on a pallet" width="1200" height="900" fetchpriority="high"></picture>
+          <picture class="hv-img"><source srcset="assets/img/slide-white-2.webp" type="image/webp"><img src="assets/img/slide-white-2.jpg" alt="The same order in a white woven bag" width="1200" height="900" loading="lazy"></picture>
+          <picture class="hv-img"><source srcset="assets/img/slide-cement-2.webp" type="image/webp"><img src="assets/img/slide-cement-2.jpg" alt="The same order in a recycled cement bag" width="1200" height="900" loading="lazy"></picture>
+          <svg class="hv-dims" viewBox="0 0 1200 900" aria-hidden="true">
+            <g class="hv-dim hv-dim-w">
+              <line class="hv-line" x1="190" y1="50" x2="995" y2="50"/>
+              <line x1="190" y1="30" x2="190" y2="70"/><line x1="995" y1="30" x2="995" y2="70"/>
+              <rect x="522" y="28" width="140" height="44" rx="6"/>
+              <text x="592" y="58">WIDTH</text>
             </g>
-
-            <!-- Scene: packaging -->
-            <g id="scPack" opacity="0">
-              <rect x="330" y="440" width="240" height="10" fill="#8D6E4A"/>
-              <rect x="340" y="450" width="24" height="20" fill="#8D6E4A"/><rect x="438" y="450" width="24" height="20" fill="#8D6E4A"/><rect x="536" y="450" width="24" height="20" fill="#8D6E4A"/>
-              <use href="#bagBack" x="300" y="170" width="300" height="300"/>
-              <g class="pk-item"><rect x="428" y="226" width="44" height="40" rx="3" fill="#C49A62"/><rect x="446" y="226" width="8" height="40" fill="#A47C45"/></g>
-              <g class="pk-item"><ellipse cx="408" cy="268" rx="32" ry="13" fill="#E53935"/><ellipse cx="408" cy="268" rx="23" ry="8" fill="#B71C1C"/></g>
-              <g class="pk-item"><ellipse cx="492" cy="268" rx="32" ry="13" fill="#43A047"/><ellipse cx="492" cy="268" rx="23" ry="8" fill="#2E7D32"/></g>
-              <g class="pk-item"><ellipse cx="450" cy="262" rx="32" ry="13" fill="#1E88E5"/><ellipse cx="450" cy="262" rx="23" ry="8" fill="#1565C0"/></g>
-              <use href="#bagFront" x="300" y="170" width="300" height="300"/>
-              <line id="pkSeal" x1="368" y1="252" x2="532" y2="252" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round" stroke-dasharray="164" stroke-dashoffset="164"/>
-              <g id="pkBadge" opacity="0">
-                <circle cx="600" cy="230" r="30" fill="#43A047"/>
-                <polyline points="586,230 597,241 615,220" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-              </g>
-              <g class="pk-cloud" opacity=".5">
-                <circle cx="150" cy="150" r="3" fill="#C8A46E"/><circle cx="700" cy="120" r="4" fill="#F5B82E"/><circle cx="200" cy="300" r="3" fill="#E53935"/>
-              </g>
-            </g>
-
-            <!-- Scene: shipping -->
-            <g id="scShip" opacity="0">
-              <g fill="#E3D7C3">
-                <rect x="40" y="300" width="60" height="150"/><rect x="110" y="250" width="44" height="200"/><rect x="164" y="320" width="70" height="130"/>
-                <rect x="560" y="280" width="54" height="170"/><rect x="624" y="330" width="80" height="120"/><rect x="714" y="260" width="50" height="190"/>
-              </g>
-              <rect x="0" y="450" width="800" height="70" fill="#3A3A3A"/>
-              <line id="shRoad" x1="0" y1="486" x2="800" y2="486" stroke="#F5B82E" stroke-width="5" stroke-dasharray="40 30"/>
-              <g id="shPin" opacity="0">
-                <path d="M700 250 C686 230 676 220 676 206 A24 24 0 0 1 724 206 C724 220 714 230 700 250 Z" fill="#F07F1E"/>
-                <circle cx="700" cy="206" r="9" fill="#fff"/>
-              </g>
-              <g id="shTruck" transform="translate(-460 0)">
-                <g class="sh-bag"><use href="#bagFront" x="-8" y="232" width="130" height="130"/></g>
-                <g class="sh-bag"><use href="#bagFront" x="96" y="232" width="130" height="130"/></g>
-                <g class="sh-bag"><use href="#bagFront" x="200" y="232" width="130" height="130"/></g>
-                <rect x="0" y="380" width="330" height="18" rx="3" fill="#2B2B2B"/>
-                <path d="M330 398 L330 318 L392 318 L424 360 L424 398 Z" fill="#F07F1E"/>
-                <path d="M342 330 L386 330 L410 360 L342 360 Z" fill="#CFE8F5"/>
-                <rect x="418" y="376" width="10" height="8" fill="#F5B82E"/>
-                <g class="wheel" data-cx="70"><circle cx="70" cy="410" r="22" fill="#222"/><circle cx="70" cy="410" r="8" fill="#9E9E9E"/><rect x="68" y="390" width="4" height="10" fill="#9E9E9E"/></g>
-                <g class="wheel" data-cx="140"><circle cx="140" cy="410" r="22" fill="#222"/><circle cx="140" cy="410" r="8" fill="#9E9E9E"/><rect x="138" y="390" width="4" height="10" fill="#9E9E9E"/></g>
-                <g class="wheel" data-cx="370"><circle cx="370" cy="410" r="22" fill="#222"/><circle cx="370" cy="410" r="8" fill="#9E9E9E"/><rect x="368" y="390" width="4" height="10" fill="#9E9E9E"/></g>
-              </g>
+            <g class="hv-dim hv-dim-h">
+              <line class="hv-line" x1="118" y1="96" x2="118" y2="880"/>
+              <line x1="96" y1="96" x2="140" y2="96"/><line x1="96" y1="880" x2="140" y2="880"/>
+              <rect x="52" y="466" width="132" height="44" rx="6"/>
+              <text x="118" y="496">HEIGHT</text>
             </g>
           </svg>
         </div>
-      </div>
-      <a href="#benefits" class="scroll-hint" id="scrollHint">Scroll to see how we work <span aria-hidden="true">↓</span></a>
+        <figcaption class="hv-bar">
+          <span class="hv-label" id="hvLabel">Multicolour bag</span>
+          <div class="hv-switch" role="group" aria-label="See the same bag in each material">
+            <button type="button" data-mat="0" aria-pressed="true"><i class="sw sw-multi"></i>Multicolour</button>
+            <button type="button" data-mat="1" aria-pressed="false"><i class="sw sw-white"></i>White</button>
+            <button type="button" data-mat="2" aria-pressed="false"><i class="sw sw-cement"></i>Cement</button>
+          </div>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <div class="stripe" aria-hidden="true"></div>
-
-  <!-- 2. Benefits -->
-  <section class="benefits" id="benefits">
-    <div class="wrap benefit-grid">
-      <div class="benefit reveal"><span class="b-icon">↔</span><h3>Custom sizes</h3><p>Any length, width and height.</p></div>
-      <div class="benefit reveal"><span class="b-icon">▦</span><h3>Strong &amp; durable</h3><p>Woven fabric, stitched seams.</p></div>
-      <div class="benefit reveal"><span class="b-icon">⇶</span><h3>Bulk supply</h3><p>From hundreds to thousands.</p></div>
-      <div class="benefit reveal"><span class="b-icon">⌂</span><h3>Direct manufacturer</h3><p>No middleman, better rates.</p></div>
+  <!-- 2. Why us -->
+  <section class="band" aria-label="Why order from us">
+    <div class="wrap band-grid">
+      <div><h3>Made to your size</h3><p>Every order is cut to your length, width and height.</p></div>
+      <div><h3>Strong woven fabric</h3><p>Stitched seams that carry heavy, rough loads.</p></div>
+      <div><h3>Bulk supply</h3><p>From a few hundred bags to many thousands.</p></div>
+      <div><h3>Direct from the maker</h3><p>No middleman between you and our unit.</p></div>
     </div>
   </section>
 
   <!-- 3. Materials -->
   <section class="section" id="materials">
     <div class="wrap">
-      <p class="eyebrow center">What we make them from</p>
-      <h2 class="section-title">Three materials, one strong bag</h2>
+      <div class="sec-head">
+        <p class="sec-label">Materials</p>
+        <h2>Three materials. Any size you need.</h2>
+        <p class="sec-sub">Pick the fabric that suits your load and budget. We cut and stitch it to your measurements.</p>
+      </div>
       <div class="material-grid">
         <article class="material reveal">
           <div class="slider" data-slider>
@@ -279,8 +206,12 @@
   <!-- 4. Uses video -->
   <section class="section section-dark" id="uses">
     <div class="wrap">
-      <p class="eyebrow center light">Watch</p>
-      <h2 class="section-title light">How our bags are used</h2>
+      <div class="sec-head light">
+        <p class="sec-label">Uses</p>
+        <h2>Where our bags go</h2>
+        <p class="sec-sub">Grain, cloth, plastic goods, hardware and parcels: if it travels by road, it fits in one of our bags.</p>
+      </div>
+      <div class="uses-grid">
       <div class="player reveal" id="player">
         <div class="player-stage">
           <svg viewBox="0 0 640 360" role="img" aria-label="Animated video showing industries that use our packaging bags">
@@ -295,7 +226,7 @@
               <g class="grain" fill="#D9A93F">
                 <circle cx="320" cy="20" r="4"/><circle cx="340" cy="0" r="4"/><circle cx="330" cy="-30" r="4"/><circle cx="350" cy="-50" r="4"/><circle cx="315" cy="-70" r="4"/>
               </g>
-              <g class="pop d2"><rect x="470" y="210" width="90" height="90" rx="8" fill="#fff"/><text x="515" y="250" text-anchor="middle" font-size="18" font-weight="800" fill="#2B2B2B" font-family="Poppins, sans-serif">Rice</text><text x="515" y="274" text-anchor="middle" font-size="14" fill="#6b6b6b" font-family="Poppins, sans-serif">dal · grain</text></g>
+              <g class="pop d2"><rect x="470" y="210" width="90" height="90" rx="8" fill="#fff"/><text x="515" y="250" text-anchor="middle" font-size="18" font-weight="800" fill="#2B2B2B" font-family="Archivo, sans-serif">Rice</text><text x="515" y="274" text-anchor="middle" font-size="14" fill="#6b6b6b" font-family="Archivo, sans-serif">dal · grain</text></g>
             </g>
 
             <!-- 2 textiles -->
@@ -345,7 +276,7 @@
 
             <!-- 6 recycling -->
             <g class="u-scene">
-              <g class="pop"><rect x="110" y="120" width="120" height="160" rx="6" fill="#B0B0B0"/><rect x="110" y="170" width="120" height="40" fill="#8C8C8C"/><text x="170" y="196" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Poppins, sans-serif">CEMENT</text></g>
+              <g class="pop"><rect x="110" y="120" width="120" height="160" rx="6" fill="#B0B0B0"/><rect x="110" y="170" width="120" height="40" fill="#8C8C8C"/><text x="170" y="196" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Archivo, sans-serif">CEMENT</text></g>
               <g class="pop d2"><path d="M262 180 Q320 130 378 180" fill="none" stroke="#43A047" stroke-width="8" stroke-linecap="round"/><polygon points="370,166 392,186 366,194" fill="#43A047"/></g>
               <g class="pop d3"><use href="#bagFront" x="380" y="80" width="230" height="230"/></g>
             </g>
@@ -353,7 +284,7 @@
             <!-- 7 end card -->
             <g class="u-scene">
               <g class="pop"><use href="#bagBack" x="220" y="40" width="200" height="200"/><ellipse cx="300" cy="105" rx="20" ry="8" fill="#E53935"/><ellipse cx="340" cy="105" rx="20" ry="8" fill="#43A047"/><ellipse cx="320" cy="100" rx="20" ry="8" fill="#1E88E5"/><use href="#bagFront" x="220" y="40" width="200" height="200"/></g>
-              <text class="pop d2" x="320" y="275" text-anchor="middle" font-size="26" font-weight="800" fill="#2B2B2B" font-family="Poppins, sans-serif">You pack it. We make the bag.</text>
+              <text class="pop d2" x="320" y="275" text-anchor="middle" font-size="26" font-weight="800" fill="#2B2B2B" font-family="Archivo, sans-serif">You pack it. We make the bag.</text>
             </g>
           </svg>
           <div class="player-caption" aria-live="polite">
@@ -367,14 +298,25 @@
           <span class="pcount" id="pcount">1 / 7</span>
         </div>
       </div>
+      <div class="supply">
+        <h3>Who we supply</h3>
+        <ul class="supply-list">
+          <li>Transporters &amp; parcel services</li><li>Rice &amp; grain traders</li><li>Wholesale markets</li><li>Textile &amp; garment shippers</li>
+          <li>Plastic goods makers</li><li>Hardware &amp; spare parts</li><li>Scrap &amp; recycling dealers</li><li>Godowns &amp; warehouses</li>
+        </ul>
+      </div>
+      </div>
     </div>
   </section>
 
   <!-- 5. Quote with measuring guide -->
   <section class="section" id="quote">
     <div class="wrap">
-      <p class="eyebrow center">Get a quote</p>
-      <h2 class="section-title">Tell us your size, get a price on WhatsApp</h2>
+      <div class="sec-head">
+        <p class="sec-label">Quote</p>
+        <h2>Tell us your size. Get a price on WhatsApp.</h2>
+        <p class="sec-sub">A bag has three sizes, not two. The guide shows what to measure.</p>
+      </div>
       <div class="quote-grid">
 
         <div class="measure reveal">
@@ -405,23 +347,23 @@
                 <line class="draw" x1="152" y1="382" x2="338" y2="382" stroke="#E53935" stroke-width="4" marker-start="url(#arrR)" marker-end="url(#arrR)"/>
                 <line x1="150" y1="360" x2="150" y2="394" stroke="#E53935" stroke-width="2"/><line x1="340" y1="360" x2="340" y2="394" stroke="#E53935" stroke-width="2"/>
                 <rect x="200" y="394" width="90" height="28" rx="14" fill="#E53935"/>
-                <text id="lblL" x="245" y="413" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Poppins, sans-serif">Length</text>
+                <text id="lblL" x="245" y="413" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Archivo, sans-serif">Length</text>
               </g>
               <g class="dim" id="dimW">
                 <line class="draw" x1="356" y1="370" x2="434" y2="322" stroke="#1E88E5" stroke-width="4" marker-start="url(#arrB)" marker-end="url(#arrB)"/>
                 <rect x="410" y="350" width="90" height="28" rx="14" fill="#1E88E5"/>
-                <text id="lblW" x="455" y="369" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Poppins, sans-serif">Width</text>
+                <text id="lblW" x="455" y="369" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Archivo, sans-serif">Width</text>
               </g>
               <g class="dim" id="dimH">
                 <line class="draw" x1="118" y1="132" x2="118" y2="348" stroke="#43A047" stroke-width="4" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
                 <line x1="106" y1="130" x2="140" y2="130" stroke="#43A047" stroke-width="2"/><line x1="106" y1="350" x2="140" y2="350" stroke="#43A047" stroke-width="2"/>
                 <rect x="20" y="226" width="90" height="28" rx="14" fill="#43A047"/>
-                <text id="lblH" x="65" y="245" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Poppins, sans-serif">Height</text>
+                <text id="lblH" x="65" y="245" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Archivo, sans-serif">Height</text>
               </g>
 
               <g id="m3dBadge" class="m-badge">
                 <rect x="380" y="20" width="120" height="40" rx="20" fill="#2B2B2B"/>
-                <text x="440" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#F5B82E" font-family="Poppins, sans-serif">3D bag</text>
+                <text x="440" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#F5B82E" font-family="Archivo, sans-serif">3D bag</text>
               </g>
             </svg>
           </div>
@@ -435,6 +377,7 @@
         </div>
 
         <form class="quote-form reveal" id="quoteForm" novalidate>
+          <div class="two-col">
           <label class="field">
             <span>Which material?</span>
             <select name="material" id="qMaterial">
@@ -446,23 +389,24 @@
           </label>
           <label class="field">
             <span>What will you pack?</span>
-            <input type="text" name="product" id="qProduct" placeholder="e.g. plastic buckets, rice, garments">
+            <input type="text" name="product" id="qProduct" placeholder="e.g. buckets, rice">
           </label>
+          </div>
 
           <fieldset class="dims">
             <legend>Bag size <span class="units"><label><input type="radio" name="unit" value="inch" checked> inches</label><label><input type="radio" name="unit" value="cm"> cm</label></span></legend>
-            <label class="field dim-field red"><span>Length</span><input type="number" min="1" step="0.5" name="length" id="qL" inputmode="decimal" data-mstep="1" placeholder="e.g. 30"></label>
-            <label class="field dim-field blue"><span>Width</span><input type="number" min="1" step="0.5" name="width" id="qW" inputmode="decimal" data-mstep="2" placeholder="e.g. 18"></label>
-            <label class="field dim-field green"><span>Height</span><input type="number" min="1" step="0.5" name="height" id="qH" inputmode="decimal" data-mstep="3" placeholder="e.g. 36"></label>
+            <label class="field dim-field red"><span>Length</span><input type="number" min="1" step="0.5" name="length" id="qL" inputmode="decimal" data-mstep="1" placeholder="30"></label>
+            <label class="field dim-field blue"><span>Width</span><input type="number" min="1" step="0.5" name="width" id="qW" inputmode="decimal" data-mstep="2" placeholder="18"></label>
+            <label class="field dim-field green"><span>Height</span><input type="number" min="1" step="0.5" name="height" id="qH" inputmode="decimal" data-mstep="3" placeholder="36"></label>
             <p class="field-error" id="dimError" hidden>Enter all three sizes: length, width and height.</p>
           </fieldset>
 
+          <div class="three-col">
           <label class="field">
             <span>How many bags?</span>
             <input type="number" min="1" name="qty" id="qQty" inputmode="numeric" placeholder="e.g. 500">
-            <p class="field-error" id="qtyError" hidden>Enter how many bags you need.</p>
+            <p class="field-error" id="qtyError" hidden>Enter how many bags.</p>
           </label>
-          <div class="two-col">
             <label class="field"><span>Your name</span><input type="text" name="name" id="qName" autocomplete="name"></label>
             <label class="field"><span>City</span><input type="text" name="city" id="qCity" autocomplete="address-level2" placeholder="Hyderabad"></label>
           </div>
@@ -476,42 +420,37 @@
   </section>
 
   <!-- 6. How it works -->
-  <section class="section section-tint">
+  <section class="section section-tint" id="how">
     <div class="wrap">
-      <h2 class="section-title">How ordering works</h2>
+      <div class="sec-head">
+        <p class="sec-label">Process</p>
+        <h2>How ordering works</h2>
+      </div>
       <ol class="steps">
-        <li class="reveal"><b>1</b><h3>Share your size</h3><p>Length, width, height and quantity.</p></li>
-        <li class="reveal"><b>2</b><h3>Get a price</h3><p>We reply on WhatsApp with a quote.</p></li>
-        <li class="reveal"><b>3</b><h3>We manufacture</h3><p>Cut and stitched to your exact size.</p></li>
-        <li class="reveal"><b>4</b><h3>Pickup or delivery</h3><p>Bundled and ready to load.</p></li>
+        <li class="reveal"><span class="step-n">01</span><h3>Share your size</h3><p>Length, width, height and how many bags.</p></li>
+        <li class="reveal"><span class="step-n">02</span><h3>Get a price</h3><p>We reply on WhatsApp with a quote.</p></li>
+        <li class="reveal"><span class="step-n">03</span><h3>We make them</h3><p>Cut and stitched to your exact size.</p></li>
+        <li class="reveal"><span class="step-n">04</span><h3>Pickup or delivery</h3><p>Bundled and ready to load.</p></li>
       </ol>
     </div>
   </section>
 
-  <!-- 7. Who we supply -->
-  <section class="section">
-    <div class="wrap">
-      <h2 class="section-title">Who we supply</h2>
-      <ul class="chips">
-        <li>Transporters &amp; parcel services</li><li>Rice &amp; grain traders</li><li>Wholesale markets</li>
-        <li>Textile &amp; garment shippers</li><li>Plastic goods makers</li><li>Hardware &amp; spare parts</li>
-        <li>Scrap &amp; recycling dealers</li><li>Godowns &amp; warehouses</li>
-      </ul>
-    </div>
-  </section>
 
   <!-- 8. Contact -->
-  <section class="section section-tint" id="contact">
+  <section class="section" id="contact">
     <div class="wrap contact-grid">
       <div class="contact-info reveal">
+        <p class="sec-label">Contact</p>
         <h2>Visit our unit</h2>
-        <p class="addr">8-5-119/20, Airport Rd, beside Kumawat Samajh Trust,<br>Mailardevpally, Vyasa Puri, Chandrayangutta,<br>Hyderabad, Telangana 500005</p>
-        <p class="hours"><strong>Phone / WhatsApp:</strong> <a href="tel:+919121646292">+91 91216 46292</a></p>
-        <p class="hours"><strong>Hours:</strong> <span data-hours></span></p>
+        <p class="addr">8-5-119/20, Airport Rd, beside Kumawat Samajh Trust, Mailardevpally, Vyasa Puri, Chandrayangutta, Hyderabad, Telangana 500005</p>
+        <dl class="contact-list">
+          <div><dt>Phone / WhatsApp</dt><dd><a href="tel:+919121646292">+91 91216 46292</a></dd></div>
+          <div><dt>Hours</dt><dd data-hours></dd></div>
+        </dl>
         <div class="cta-row">
-          <a href="#" class="btn btn-wa" data-wa>WhatsApp us</a>
-          <a href="#" class="btn btn-outline" data-tel>Call now</a>
-          <a href="https://www.google.com/maps/search/?api=1&query=Om+Prakash+Transport+Packaging+Bags+Chandrayangutta+Hyderabad" class="btn btn-outline" target="_blank" rel="noopener">Get directions</a>
+          <a href="#" class="btn btn-wa" data-wa><svg width="20" height="20" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a>
+          <a href="#" class="btn btn-outline" data-tel><svg width="18" height="18" aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Om+Prakash+Transport+Packaging+Bags+Chandrayangutta+Hyderabad" class="btn btn-outline" target="_blank" rel="noopener"><svg width="18" height="18" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
         </div>
       </div>
       <div class="map reveal">
@@ -526,18 +465,22 @@
   <div class="stripe" aria-hidden="true"></div>
   <div class="wrap footer-inner">
     <img src="logo/logo-horizontal-white.svg" alt="Om Prakash Transport Packaging Bags" width="210" height="60">
-    <p>Custom-size transport packaging bags · Hyderabad</p>
-    <p class="small">© <span id="year"></span> Om Prakash Transport Packaging Bags</p>
+    <div class="footer-cols">
+      <p>Custom-size transport bags in multicolour, white and recycled cement bag materials.</p>
+      <p>8-5-119/20, Airport Rd, Mailardevpally, Chandrayangutta, Hyderabad 500005</p>
+      <p><a href="tel:+919121646292">+91 91216 46292</a></p>
+    </div>
+    <p class="small">&copy; <span id="year"></span> Om Prakash Transport Packaging Bags</p>
   </div>
 </footer>
 
 <div class="float-btns">
-  <a href="#" class="fab fab-call" data-tel aria-label="Call us">☎</a>
+  <a href="#" class="fab fab-call" data-tel aria-label="Call us"><svg width="24" height="24" aria-hidden="true"><use href="#i-phone"/></svg></a>
   <a href="#" class="fab fab-wa" data-wa aria-label="Chat on WhatsApp">
-    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
   </a>
 </div>
 
-<script src="js/main.js?v=8"></script>
+<script src="js/main.js?v=10"></script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+.claude
+images
+.git
+.vercel
+.env*
+poster
+.playwright-mcp
